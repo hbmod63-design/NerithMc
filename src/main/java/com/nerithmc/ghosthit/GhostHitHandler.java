@@ -22,7 +22,7 @@ public final class GhostHitHandler {
     }
 
     public void submit(Player attacker, Player victim, String source) {
-        if (!plugin.isEnabled()) return;
+        if (!plugin.isSystemEnabled()) return;
 
         int startTick = Bukkit.getCurrentTick();
         plugin.getServer().getScheduler().runTaskLater(plugin,
@@ -31,7 +31,7 @@ public final class GhostHitHandler {
     }
 
     private void verifyAndApply(Player attacker, Player victim, String source, int startTick) {
-        if (!plugin.isEnabled()) return;
+        if (!plugin.isSystemEnabled()) return;
         if (!attacker.isOnline() || !victim.isOnline() || victim.isDead()) return;
 
         // Normal damage was already registered for this attack, nothing to do
