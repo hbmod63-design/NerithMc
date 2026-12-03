@@ -9,7 +9,7 @@ public final class NerithMcGhostHitSystem extends JavaPlugin {
     private GhostHitMonitor monitor;
     private GhostHitHandler handler;
 
-    private boolean enabled;
+    private boolean systemEnabled;
     private double damage;
     private double meleeReach;
 
@@ -35,23 +35,23 @@ public final class NerithMcGhostHitSystem extends JavaPlugin {
 
     private void loadSettings() {
         reloadConfig();
-        enabled = getConfig().getBoolean("enabled", true);
+        systemEnabled = getConfig().getBoolean("enabled", true);
         damage = clamp(getConfig().getDouble("damage", 2.0), 0.0, 1000.0);
         meleeReach = clamp(getConfig().getDouble("melee-reach", 4.0), 1.0, 16.0);
     }
 
     private void saveSettings() {
-        getConfig().set("enabled", enabled);
+        getConfig().set("enabled", systemEnabled);
         getConfig().set("damage", damage);
         saveConfig();
     }
 
-    public boolean isEnabled() {
-        return enabled;
+    public boolean isSystemEnabled() {
+        return systemEnabled;
     }
 
-    public void setEnabled(boolean value) {
-        enabled = value;
+    public void setSystemEnabled(boolean value) {
+        systemEnabled = value;
         saveSettings();
     }
 
