@@ -27,16 +27,16 @@ public final class GhostHitCommand implements CommandExecutor, TabCompleter {
 
         switch (args[0].toLowerCase(Locale.ROOT)) {
             case "on" -> {
-                plugin.setEnabled(true);
+                plugin.setSystemEnabled(true);
                 sender.sendMessage(NerithMcGhostHitSystem.PREFIX + "§aGhostHit enabled.");
             }
             case "off" -> {
-                plugin.setEnabled(false);
+                plugin.setSystemEnabled(false);
                 sender.sendMessage(NerithMcGhostHitSystem.PREFIX + "§cGhostHit disabled.");
             }
             case "damage" -> handleDamage(sender, args);
             case "status" -> sender.sendMessage(NerithMcGhostHitSystem.PREFIX
-                    + "§7Enabled: " + (plugin.isEnabled() ? "§ayes" : "§cno")
+                    + "§7Enabled: " + (plugin.isSystemEnabled() ? "§ayes" : "§cno")
                     + " §7| Damage: §e" + format(plugin.getDamage()) + " HP"
                     + " §7| Reach: §e" + format(plugin.getMeleeReach())
                     + " §7| Ghost hits processed: §e" + monitor.getTotalGhostHits());
