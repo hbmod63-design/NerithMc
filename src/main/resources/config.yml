@@ -1,0 +1,8 @@
+# NerithMcGhostHitSystem config
+enabled: true
+
+# عدد نقاط الضرر لكل ضربة معالجة (2.0 = قلب واحد)
+damage: 2.0
+
+# أقصى مسافة للسيف بالبلوكات
+melee-reach: 4.0
