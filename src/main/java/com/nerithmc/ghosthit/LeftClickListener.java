@@ -29,7 +29,7 @@ public final class LeftClickListener implements Listener {
 
     @EventHandler
     public void onLeftClick(PlayerAnimationEvent event) {
-        if (!plugin.isEnabled()) return;
+        if (!plugin.isSystemEnabled()) return;
         if (event.getAnimationType() != PlayerAnimationType.ARM_SWING) return;
 
         Player attacker = event.getPlayer();
